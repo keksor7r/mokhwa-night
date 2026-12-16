@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keksor7r.github.io/mokhwa-night/sitemap.xml
