@@ -506,90 +506,6 @@ table.cmp td strong{color:#fff}
 }
 
 </style>
-<script>
-(function(){
-  var state = {day:'weekday', people:'small', vibe:'casual'};
-  var L = {weekday:'일~목', weekend:'금·토', small:'1~2명', mid:'3~5명', large:'6명 이상',
-           casual:'가볍게 한잔', booking:'부킹 집중', private:'프라이빗 룸'};
-  function calc(){
-    var seat, alt, note = '';
-    if (state.vibe === 'private' && state.people !== 'large') {
-      seat = (state.people === 'mid') ? '부스' : '오픈 테이블';
-      alt = 'VIP 프라이빗 룸(6~10명)';
-      note = 'VIP 프라이빗 룸은 6~10명 기준입니다. 인원이 적으면 조용한 자리를 먼저 문의해 보세요.';
-    } else if (state.people === 'large') {
-      seat = 'VIP 프라이빗 룸';
-      alt = '부스';
-    } else if (state.people === 'mid') {
-      seat = (state.vibe === 'booking') ? '부스(무대 쪽)' : '부스';
-      alt = '오픈 테이블';
-    } else {
-      seat = (state.vibe === 'booking') ? '오픈 테이블(무대 앞)' : '오픈 테이블';
-      alt = '부스';
-    }
-    var time;
-    if (state.day === 'weekday') {
-      time = (state.people === 'large' || state.vibe === 'private') ? '20:30' : '21:00';
-    } else {
-      time = (state.people === 'large' || state.vibe === 'private') ? '20:00' : '20:30';
-    }
-    var tips = [];
-    tips.push(state.day === 'weekday'
-      ? '일~목은 03:00까지 운영해 24시 이후가 한산합니다.'
-      : '금·토는 05:00까지 이어지고 22:30 이후가 가장 붐빕니다.');
-    tips.push(state.people === 'small'
-      ? '1~2명은 오픈 테이블이 가장 자연스럽습니다. 일행이 늘면 부스로 옮기는 편이 편합니다.'
-      : (state.people === 'mid'
-        ? '3~5명은 4~6명이 앉기 좋은 부스가 기본입니다. 도착 전 인원을 알려주세요.'
-        : '6명 이상은 VIP 프라이빗 룸(6~10명) 기준으로 미리 예약하세요.'));
-    tips.push(state.vibe === 'casual'
-      ? '가볍게 한잔이면 무대에서 조금 떨어진 자리가 대화하기 편합니다.'
-      : (state.vibe === 'booking'
-        ? '부킹은 무대와 가까운 오픈 테이블·부스가 유리합니다.'
-        : '프라이빗은 인원을 먼저 확정해 문의하시면 안내가 빠릅니다.'));
-    if (note) { tips.push(note); }
-    return {
-      seat: seat,
-      alt: alt,
-      time: time,
-      tips: tips,
-      line: L[state.day] + ' · ' + L[state.people] + ' · ' + L[state.vibe] + ' → ' + seat + ', ' + time + ' 도착 추천',
-      msg: '목화물나이트 자리 문의드립니다. 요일: ' + L[state.day] + ' / 인원: ' + L[state.people] +
-           ' / 분위기: ' + L[state.vibe] + ' / 희망 좌석: ' + seat + '. 가능할까요?'
-    };
-  }
-  function render(){
-    var r = calc();
-    document.getElementById('res-seat').textContent = r.seat;
-    document.getElementById('res-line').textContent = r.line;
-    document.getElementById('res-time').textContent = r.time;
-    document.getElementById('res-alt').textContent = r.alt;
-    var ul = document.getElementById('res-tips');
-    ul.innerHTML = '';
-    for (var i = 0; i < r.tips.length; i++) {
-      var li = document.createElement('li');
-      li.textContent = r.tips[i];
-      ul.appendChild(li);
-    }
-    document.getElementById('res-msg').textContent = r.msg;
-    document.getElementById('res-sms').setAttribute('href', 'sms:01058779664?body=' + encodeURIComponent(r.msg));
-  }
-  var opts = document.querySelectorAll('.opt');
-  for (var i = 0; i < opts.length; i++) {
-    opts[i].addEventListener('click', function(){
-      var g = this.getAttribute('data-group');
-      state[g] = this.getAttribute('data-value');
-      var group = document.querySelectorAll('.opt[data-group="' + g + '"]');
-      for (var j = 0; j < group.length; j++) {
-        group[j].setAttribute('aria-pressed', group[j] === this ? 'true' : 'false');
-      }
-      render();
-    });
-  }
-  render();
-})();
-</script>
-
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -851,5 +767,89 @@ table.cmp td strong{color:#fff}
 </footer>
 
 <a class="mobile-call" href="tel:01058779664" aria-label="목화물나이트 WT. 번개에게 전화 걸기 010-5877-9664">전화 예약·문의 010-5877-9664 (WT. 번개)</a>
+
+<script>
+(function(){
+  var state = {day:'weekday', people:'small', vibe:'casual'};
+  var L = {weekday:'일~목', weekend:'금·토', small:'1~2명', mid:'3~5명', large:'6명 이상',
+           casual:'가볍게 한잔', booking:'부킹 집중', private:'프라이빗 룸'};
+  function calc(){
+    var seat, alt, note = '';
+    if (state.vibe === 'private' && state.people !== 'large') {
+      seat = (state.people === 'mid') ? '부스' : '오픈 테이블';
+      alt = 'VIP 프라이빗 룸(6~10명)';
+      note = 'VIP 프라이빗 룸은 6~10명 기준입니다. 인원이 적으면 조용한 자리를 먼저 문의해 보세요.';
+    } else if (state.people === 'large') {
+      seat = 'VIP 프라이빗 룸';
+      alt = '부스';
+    } else if (state.people === 'mid') {
+      seat = (state.vibe === 'booking') ? '부스(무대 쪽)' : '부스';
+      alt = '오픈 테이블';
+    } else {
+      seat = (state.vibe === 'booking') ? '오픈 테이블(무대 앞)' : '오픈 테이블';
+      alt = '부스';
+    }
+    var time;
+    if (state.day === 'weekday') {
+      time = (state.people === 'large' || state.vibe === 'private') ? '20:30' : '21:00';
+    } else {
+      time = (state.people === 'large' || state.vibe === 'private') ? '20:00' : '20:30';
+    }
+    var tips = [];
+    tips.push(state.day === 'weekday'
+      ? '일~목은 03:00까지 운영해 24시 이후가 한산합니다.'
+      : '금·토는 05:00까지 이어지고 22:30 이후가 가장 붐빕니다.');
+    tips.push(state.people === 'small'
+      ? '1~2명은 오픈 테이블이 가장 자연스럽습니다. 일행이 늘면 부스로 옮기는 편이 편합니다.'
+      : (state.people === 'mid'
+        ? '3~5명은 4~6명이 앉기 좋은 부스가 기본입니다. 도착 전 인원을 알려주세요.'
+        : '6명 이상은 VIP 프라이빗 룸(6~10명) 기준으로 미리 예약하세요.'));
+    tips.push(state.vibe === 'casual'
+      ? '가볍게 한잔이면 무대에서 조금 떨어진 자리가 대화하기 편합니다.'
+      : (state.vibe === 'booking'
+        ? '부킹은 무대와 가까운 오픈 테이블·부스가 유리합니다.'
+        : '프라이빗은 인원을 먼저 확정해 문의하시면 안내가 빠릅니다.'));
+    if (note) { tips.push(note); }
+    return {
+      seat: seat,
+      alt: alt,
+      time: time,
+      tips: tips,
+      line: L[state.day] + ' · ' + L[state.people] + ' · ' + L[state.vibe] + ' → ' + seat + ', ' + time + ' 도착 추천',
+      msg: '목화물나이트 자리 문의드립니다. 요일: ' + L[state.day] + ' / 인원: ' + L[state.people] +
+           ' / 분위기: ' + L[state.vibe] + ' / 희망 좌석: ' + seat + '. 가능할까요?'
+    };
+  }
+  function render(){
+    var r = calc();
+    document.getElementById('res-seat').textContent = r.seat;
+    document.getElementById('res-line').textContent = r.line;
+    document.getElementById('res-time').textContent = r.time;
+    document.getElementById('res-alt').textContent = r.alt;
+    var ul = document.getElementById('res-tips');
+    ul.innerHTML = '';
+    for (var i = 0; i < r.tips.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = r.tips[i];
+      ul.appendChild(li);
+    }
+    document.getElementById('res-msg').textContent = r.msg;
+    document.getElementById('res-sms').setAttribute('href', 'sms:01058779664?body=' + encodeURIComponent(r.msg));
+  }
+  var opts = document.querySelectorAll('.opt');
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].addEventListener('click', function(){
+      var g = this.getAttribute('data-group');
+      state[g] = this.getAttribute('data-value');
+      var group = document.querySelectorAll('.opt[data-group="' + g + '"]');
+      for (var j = 0; j < group.length; j++) {
+        group[j].setAttribute('aria-pressed', group[j] === this ? 'true' : 'false');
+      }
+      render();
+    });
+  }
+  render();
+})();
+</script>
 </body>
 </html>
