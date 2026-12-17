@@ -693,6 +693,9 @@ a.tel-link:hover,a.tel-link:focus-visible{color:var(--gold-bright);text-decorati
 .toc-list li a span{flex:0 0 auto;font-size:.74rem;font-weight:800;color:var(--gold);letter-spacing:.06em}
 .toc-list li a:hover,.toc-list li a:focus-visible{border-color:var(--gold);background:rgba(217,180,91,.1);transform:translateY(-2px)}
 
+/* 한국어 단어가 좁은 폭에서 중간에 꺾이지 않도록 (상호명·금액 유지) */
+.hero h1,.hero-lead,.qa-card h2,.qa-answer,.qa-more,.qa-facts li,.note,.section-lead{word-break:keep-all;overflow-wrap:break-word}
+
 @media (max-width:760px){
   .toc-list{grid-template-columns:1fr}
   .qa-card{padding:20px 18px}
